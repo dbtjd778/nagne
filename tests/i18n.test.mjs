@@ -37,7 +37,7 @@ test('every language translates catalogue descriptions without losing destinatio
  const source=JSON.parse(readFileSync('src/i18n/source-strings.json','utf8'))
  for(const locale of foreignLocales){
   const {sites,dictionary,messages}=await getLocaleData(locale)
-  assert.equal(sites.length,1083)
+  assert.equal(sites.length,allSites.length)
   assert.deepEqual(sites.map(s=>s.url),allSites.map(s=>s.url))
   for(const key of source){
    assert.ok(dictionary[key]?.trim(),`${locale}: missing ${key}`)

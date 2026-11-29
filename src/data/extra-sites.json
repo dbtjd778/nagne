@@ -8319,5 +8319,106 @@
     "linkStatus": "reachable",
     "verifiedAt": "2026-10-29",
     "icon": "/icons/0bc2717e59d6d9.jpg"
+  },
+  {
+    "name": "운세한장",
+    "url": "https://unsehanjang.co.kr/",
+    "categoryId": "kr-test",
+    "desc": "출생 시간을 몰라도 기본 운세를 가볍게 볼 수 있는 한국어 서비스입니다. 기본 풀이는 무료이며, 분야별 상세 풀이는 유료입니다.",
+    "countryCode": "KR",
+    "sourceUrl": "https://unsehanjang.co.kr/",
+    "basis": "공식 홈페이지 사업자 안내에 대한민국 제주 소재지 명시",
+    "tags": [
+      "운세"
+    ],
+    "id": "437d6557277eef",
+    "icon": "/icons/437d6557277eef.png",
+    "checkedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "linkStatus": "reachable"
+  },
+  {
+    "name": "Roby Trade",
+    "url": "https://robytrade.com/en/s/car-parts/kr",
+    "categoryId": "gl-utility",
+    "desc": "한국 자동차 부품 등 기업용 상품과 공급사를 찾는 영문 B2B 카탈로그입니다. 연락처 열람과 문의에는 로그인이 필요하며, 거래 조건은 공급사에 확인해야 합니다.",
+    "countryCode": "US",
+    "sourceUrl": "https://robytrade.com/en/mentions-legales",
+    "basis": "공식 법적 고지에 운영사 Holding Conseil Power Tech LLC의 미국 몬태나 소재지 명시",
+    "tags": [
+      "공급사 검색"
+    ],
+    "id": "8689cac4f6d37d",
+    "icon": "/icons/8689cac4f6d37d.png",
+    "checkedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "linkStatus": "reachable"
+  },
+  {
+    "name": "DEADLINE CALENDAR",
+    "url": "https://deadlinecalendar.kr/",
+    "categoryId": "kr-utility",
+    "desc": "공연·게임·공모전 등 다가오는 일정을 달력으로 모아 봅니다. 상세 화면에서 공식 출처로 이동할 수 있으며, 찜·알림 기능은 이용 조건을 확인해 주세요.",
+    "countryCode": "KR",
+    "sourceUrl": "https://deadlinecalendar.kr/",
+    "basis": "공식 홈페이지에 운영사 고고디지털의 대한민국 부산 소재지 명시",
+    "tags": [
+      "일정 달력"
+    ],
+    "id": "ece61edd0c34ff",
+    "icon": "/icons/ece61edd0c34ff.png",
+    "checkedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "linkStatus": "reachable"
+  },
+  {
+    "name": "Street Numbers",
+    "url": "https://streetnumbers.app/find-7/ko",
+    "categoryId": "gl-detox",
+    "desc": "거리의 간판과 번지판에서 찾은 숫자 사진을 모아 보는 갤러리입니다. 한국어 숫자 7 찾기 안내가 있으며, 공개 사진은 로그인 없이 둘러볼 수 있습니다.",
+    "countryCode": null,
+    "sourceUrl": null,
+    "basis": "공식 소재지 미확인",
+    "tags": [
+      "숫자 사진"
+    ],
+    "id": "76e486b09cb5d7",
+    "icon": "/icons/76e486b09cb5d7.png",
+    "checkedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "linkStatus": "reachable"
+  },
+  {
+    "name": "EveryTool4U",
+    "url": "https://everytool4u.com/",
+    "categoryId": "gl-utility",
+    "desc": "PDF·이미지·텍스트 작업을 위한 영문 브라우저 도구 모음입니다. 기본 도구는 가입 없이 이용할 수 있으며, 파일 처리 방식과 제한은 도구별 안내를 확인해 주세요.",
+    "countryCode": "US",
+    "sourceUrl": "https://everytool4u.com/privacy",
+    "basis": "공식 개인정보처리방침에 미국에서 운영한다고 명시",
+    "tags": [
+      "브라우저 도구"
+    ],
+    "id": "ec2a0c09154cff",
+    "icon": "/icons/ec2a0c09154cff.png",
+    "checkedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "linkStatus": "reachable"
+  },
+  {
+    "name": "WILESTARS",
+    "url": "https://wilestars-jp.pages.dev/en/stories/",
+    "categoryId": "gl-books",
+    "desc": "영어 연재 이야기와 영어 낭독 기능을 무료로 제공합니다. 영어 읽기·듣기를 연습하며 즐길 수 있고, 한국어 해설은 없으며 전자책 등 유료 상품은 별도입니다.",
+    "countryCode": null,
+    "sourceUrl": null,
+    "basis": "공식 소재지 미확인",
+    "tags": [
+      "영어 이야기"
+    ],
+    "id": "684f535695b34f",
+    "checkedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "linkStatus": "reachable"
   }
 ]
