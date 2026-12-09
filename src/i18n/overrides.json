@@ -1183,5 +1183,35 @@
     "WILESTARS",
     "WILESTARS",
     "WILESTARS"
+  ],
+  "자막 가독성 검사기": [
+    "Subtitle Readability Checker",
+    "字幕の読みやすさチェッカー",
+    "字幕可读性检查器"
+  ],
+  "SRT·VTT 자막의 시간이 겹치거나 문장이 너무 빨리 지나가는 구간을 찾습니다. 한국어 화면에서 문장과 시간을 고친 뒤 원래 형식으로 저장할 수 있습니다.": [
+    "Find overlapping cues and subtitles that go by too quickly in SRT or VTT files. Edit the wording and timing in the Korean interface and save in the original format.",
+    "SRT・VTT字幕の表示時間の重なりや読むのが難しい速度の箇所を検出します。韓国語の画面で文章と時間を直し、元の形式で保存できます。",
+    "找出 SRT、VTT 字幕中时间重叠或显示过快的片段。可在韩语界面修改文字和时间，再按原格式保存。"
+  ],
+  "자막 편집": [
+    "Subtitle editing",
+    "字幕編集",
+    "字幕编辑"
+  ],
+  "ReadyLink File Checker": [
+    "ReadyLink File Checker",
+    "ReadyLink File Checker",
+    "ReadyLink File Checker"
+  ],
+  "이미지를 납품하기 전에 실제 파일 형식, 가로·세로 픽셀 수, 용량이 요청 규격에 맞는지 확인합니다. 영문 도구이며 한 장씩 검사하는 기능은 가입 없이 무료입니다.": [
+    "Before delivering an image, check its actual file format, pixel dimensions and file size against the requested specifications. The tool is in English and single-file checks are free without an account.",
+    "画像の納品前に、実際のファイル形式、縦横のピクセル数、容量が指定どおりかを確認できます。英語のツールで、1枚ずつの検査は登録不要で無料です。",
+    "交付图片前，可检查实际文件格式、像素宽高和文件大小是否符合要求。工具为英语界面，单张检查免费且无需注册。"
+  ],
+  "이미지 규격": [
+    "Image specifications",
+    "画像の仕様",
+    "图片规格"
   ]
 }
