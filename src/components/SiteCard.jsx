@@ -4,7 +4,7 @@ import { useLocale } from "./LocaleProvider";
 import { useState } from "react";
 import { Icon } from "./Icons";
 import { useBookmarks } from "./Bookmarks";
-import { countryName } from "../lib/world";
+import { countryName, hasCountry } from "../lib/world";
 export const siteHref = site => /^https?:\/\//.test(site.url) ? site.url : `https://${site.url}`;
 export function SiteLogo({
   site
@@ -21,6 +21,7 @@ export function SiteLogo({
 }
 export default function SiteCard({
   site,
+  anchor,
   featured = false
 }) {
   const {
@@ -33,7 +34,7 @@ export default function SiteCard({
     toggleSave
   } = useBookmarks();
   const saved = bookmarks.includes(site.url);
-  return <article className={`site-card ${featured ? "site-card-featured" : ""}`}>
+  return <article id={anchor} tabIndex={anchor ? -1 : undefined} className={`site-card ${featured ? "site-card-featured" : ""}`}>
     <div className="site-card-head">
       <a href={path(siteHref(site))} target="_blank" rel="noopener noreferrer" className="site-title-link" aria-label={t("{0} — 새 탭에서 열기", {
         "0": site.name
@@ -43,7 +44,7 @@ export default function SiteCard({
     <p className="site-desc">{site.desc}</p>
     <div className="site-card-bottom">
       <span className="site-category">{site.gameGenre || site.categoryName || t("웹사이트")}</span>
-      <span className="site-region">{countryName(site.countryCode, locale)}</span>
+      {hasCountry(site.countryCode) && <span className="site-region">{countryName(site.countryCode, locale)}</span>}
     </div>
   </article>;
 }

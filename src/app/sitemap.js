@@ -14,5 +14,5 @@ export default function sitemap(){
     ...allCategories.map(c => [`/c/${c.id}`, catalogueUpdatedAt]),
     ...guides.map(g => [`/guide/${g.slug}`, guideUpdatedAt(g)]),
   ]
-  return entries.flatMap(([path, lastModified]) => locales.map(locale => ({url:canonical(path,locale),lastModified:localizedContentDate(lastModified,locale),alternates:{languages:languageAlternates(path)},changeFrequency:path==='/'?'weekly':'monthly',priority:path==='/'?1:path.startsWith('/guide/')?.8:.6})))
+  return entries.flatMap(([path, lastModified]) => locales.map(locale => ({url:canonical(path,locale),lastModified:locale==='ko' && ['/c/gl-games','/guide/virtual-travel','/guide/design-toolkit','/guide/productive-browser'].includes(path) ? '2026-12-24' : localizedContentDate(lastModified,locale),alternates:{languages:languageAlternates(path)},changeFrequency:path==='/'?'weekly':'monthly',priority:path==='/'?1:path.startsWith('/guide/')?.8:.6})))
 }

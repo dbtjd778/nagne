@@ -2,6 +2,7 @@ import countryInfo from '../data/country-info.json' with { type: 'json' }
 import { filterSites } from './directory.js'
 
 const displayNames = new Map()
+export const hasCountry = code => Object.hasOwn(countryInfo, code)
 export function countryName(code, locale = 'ko') {
   if (!countryInfo[code]) return {ko:'국가 미확인',en:'Country unverified',ja:'国・地域未確認',zh:'国家或地区未确认'}[locale] || 'Country unverified'
   if (locale === 'ko') return countryInfo[code].name
