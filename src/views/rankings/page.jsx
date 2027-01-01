@@ -1,9 +1,9 @@
 import {getLocaleData} from '../../i18n/server'
 import {pageMetadata} from '../../lib/metadata'
 import {exactHost} from '../../lib/ranking'
+import {brands} from '../../data/ranking-brands'
 import {searchAliases} from '../../data/search-aliases'
 import {rankText} from '../../data/rank-text'
-import {Icon} from '../../components/Icons'
 import data from '../../data/domain-rankings.json'
 import TrafficCharts from '../../components/TrafficCharts'
 import './ranking.css'
@@ -25,19 +25,19 @@ export default async function Rankings({locale='ko'}) {
     for(const alias of searchAliases[site.originalName || site.name] || [])names.add(alias)
     if(site.originalName)names.add(site.originalName)
   }
-  const rows=Array.from(grouped,([host,names])=>[host,...(ranks.get(host)??[null,null]),[...names].join(' ')])
+  const directory=new Set(grouped.keys())
+  for(const [url,[name,,ko]] of Object.entries(brands)){
+    const domain=exactHost(url)
+    if(!grouped.has(domain)) grouped.set(domain,new Set())
+    grouped.get(domain).add(name)
+    if(ko) grouped.get(domain).add(ko)
+  }
+  const rows=Array.from(grouped,([host,names])=>[
+    host,...(ranks.get(host)??[null,null]),[...names].join(' '),...(!directory.has(host)?[true]:[])
+  ])
   return <article className="rank-page">
-    <header className="rank-hero">
-      <div className="rank-frame">
-        <h1>{t.heading}</h1>
-        <div className="rank-meta">
-          <span>{t.period}</span><span>{t.estimate}</span>
-          <a href="#lookup"><Icon name="search" size={16}/>{t.searchShort}</a>
-        </div>
-      </div>
-    </header>
+    <TrafficCharts t={t} locale={locale} rows={rows} popular={data.popular} month={data.krMonth} asOf={data.snapshot}/>
     <div className="rank-frame">
-      <TrafficCharts t={t} locale={locale} rows={rows}/>
       <div className="lookup-credits">
       <p className="rank-credit">{t.source} · <a href="https://netapi.com/">NetAPI</a> · <a href="https://netapi.com/top-websites/kr/">{t.kr}</a> · <a href="https://netapi.com/top-1-mln-websites/">{t.world}</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · {t.selected}</p>
       <p className="rank-credit">{t.asof} {data.snapshot} · {t.month} {data.krMonth}</p>

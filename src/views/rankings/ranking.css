@@ -65,7 +65,7 @@ body:has(.rank-page) .footer{--green:#224d3f;--ink:#24372f;--line:#e3e7e0;--pape
 .rank-chart li a{min-height:70px;padding-block:10px;transition:background .16s}
 .rank-chart li a:hover,.rank-chart li a:focus-visible,.domain-lookup tbody tr:hover{background:#f7faff}
 .ordinal{font-weight:640;font-size:1.07rem;color:#63718a}
-.rank-chart li:nth-child(-n+3) .ordinal{font-size:1.17rem;font-weight:750;color:#2e59ee}
+.rank-chart li:is([value="1"],[value="2"],[value="3"]) .ordinal{font-size:1.17rem;font-weight:750;color:#2e59ee}
 .rank-site{display:flex;gap:14px;align-items:center;min-width:0}
 .rank-logo{display:grid;place-items:center;width:38px;height:38px;border:1px solid #e9edf2;background:#fff;border-radius:12px;color:#23304b;color-scheme:light;flex-shrink:0}
 .rank-logo img{object-fit:contain}
@@ -76,9 +76,9 @@ body:has(.rank-page) .footer{--green:#224d3f;--ink:#24372f;--line:#e3e7e0;--pape
 .share{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 61px;gap:8px;font-size:.95rem;text-align:right;color:#445571;font-weight:530}
 .rail{display:block;height:7px;background:#edf1f8;border-radius:8px;overflow:hidden;margin-left:14px}
 .rail span{display:block;height:100%;border-radius:inherit;background:#84a3ff}
-.rank-chart li:first-child .rail span{background:#345ffe}
-.rank-chart li:nth-child(2) .rail span{background:#41b6bd}
-.rank-chart li:nth-child(3) .rail span{background:#ffb15a}
+.rank-chart li[value="1"] .rail span{background:#345ffe}
+.rank-chart li[value="2"] .rail span{background:#41b6bd}
+.rank-chart li[value="3"] .rail span{background:#ffb15a}
 .out-arrow{justify-self:end;color:#8592a9}
 .rank-chart a:hover .out-arrow{color:var(--green)}
 .visit-breakdown{border-radius:20px;padding:24px 25px 16px;border:1px solid #e4e9f1;position:sticky;top:100px}
@@ -219,7 +219,7 @@ body:has(.rank-page) .footer{--green:#224d3f;--ink:#24372f;--line:#e3e7e0;--pape
   .traffic [data-slot=tabs-list]{gap:12px}
   .traffic [role=tab] img{width:21px;height:14px}
   .traffic [role=tab] svg{width:18px}
-  .ordinal,.rank-chart li:nth-child(-n+3) .ordinal{font-size:1rem}
+  .ordinal,.rank-chart li:is([value="1"],[value="2"],[value="3"]) .ordinal{font-size:1rem}
   html[lang=en] .traffic-toolbar{flex-direction:column;align-items:stretch;gap:8px;margin:8px 0 12px}
   html[lang=en] .traffic [role=tab][data-state=active]::after{bottom:0}
   html[lang=en] .rank-scope button{flex:1}
@@ -250,4 +250,73 @@ body:has(.rank-page) .footer{--green:#224d3f;--ink:#24372f;--line:#e3e7e0;--pape
 @media(prefers-reduced-motion:reduce){
   .traffic [data-state=active][role=tabpanel] .distribution-body,.traffic [data-state=active][role=tabpanel] .rank-chart ol{animation:none}
   .rank-scope button,.rank-chart li a{transition:none}
+}
+
+/* Separate the visit estimates from the NetAPI popularity index. */
+.traffic-toolbar{scroll-margin-top:14px}
+.traffic-toolbar:focus{outline:none}
+.traffic [role=tab]{white-space:nowrap}
+.traffic [role=tab] small{font-size:.8em;font-weight:600;color:#66738b}
+.traffic [role=tab][data-state=active] small{color:var(--green)}
+.traffic [role=tab]:last-child:before{content:'';height:18px;width:1px;background:#dbe1ed;margin-right:12px}
+.traffic .rank-chart li>div.rank-grid{min-height:70px;color:var(--rank-muted)}
+.rail span{min-width:2px}
+.rank-chart ol{scroll-margin-top:24px}
+.chart-pager{display:flex;align-items:center;justify-content:center;gap:4px;padding-block:15px}
+.chart-pager:first-child{padding-top:0}
+.chart-pager button{flex:1;min-height:44px;font-size:.95rem;color:#566379;background:#f5f7fa;font-weight:570;border-radius:9px;white-space:nowrap}
+.chart-pager button:hover{background:#e8eefb;color:#203e80}
+.chart-pager button[aria-current=page]{background:#254fd7;color:white;font-weight:690}
+.popularity .share{display:block}
+.domain-lookup .monthly-matches th:first-child{width:62%}
+.popularity.by-visits .rank-grid{grid-template-columns:42px minmax(0,1fr) minmax(125px,.55fr) 22px}
+.popularity .chart-labels{min-height:52px}
+.popularity .chart-labels small{display:block;font-size:.74rem;font-weight:480;line-height:1.3}
+.popularity [aria-label] .rank-count>span[aria-label]{color:var(--rank-muted);font-weight:480}
+.traffic .rank-scope button{white-space:nowrap}
+.popularity .rank-count,.popularity .share{font-size:1rem;font-weight:630}
+.pop-note,.kr-more,.pop-source p{font-size:.925rem;color:#53637f;line-height:1.63;text-wrap:pretty}
+.pop-note{margin:0;word-break:keep-all}
+.pop-source p{margin:12px 0}
+.pop-source p :is(b,time){color:var(--ink);font-weight:630}
+.kr-more{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 16px;padding-block:12px}
+.kr-more>span{width:100%}
+.kr-more button{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#234bcd;font-weight:650}
+@media(max-width:1040px){
+  .traffic [data-slot=tabs-list]{gap:16px}
+  .traffic [role=tab]{font-size:1rem;gap:6px}
+  .traffic [role=tab]:last-child:before{margin-right:5px}
+}
+@media(max-width:860px){
+  .traffic-toolbar{flex-direction:column;align-items:stretch;gap:11px;margin:8px 0 15px;min-height:0}
+  .traffic [role=tab][data-state=active]::after{bottom:0}
+  .rank-scope button{flex:1}
+  .traffic [data-slot=tabs-list]{justify-content:space-between;gap:3px}
+  .traffic [role=tab]:last-child:before{display:none}
+  .traffic [role=tab]{min-height:49px}
+  .pop-note,.kr-more{font-size:.87rem}
+}
+@media(max-width:610px){
+  .popularity .rank-grid{grid-template-columns:30px minmax(0,1fr) 98px 65px}
+  .popularity.by-visits .rank-grid{grid-template-columns:25px minmax(0,1fr) 102px}
+  .traffic [role=tab]{gap:4px;font-size:.95rem}
+  .traffic [role=tab] img,.traffic [role=tab] svg{display:none}
+  .chart-pager button{font-size:.86rem}
+  .chart-pager{gap:3px}
+  .rank-chart li:not([value="1"],[value="2"],[value="3"]) .ordinal{font-size:.92rem}
+  .chart-labels>span{line-height:1.25}
+  .rank-name strong{word-break:keep-all}
+}
+@media(max-width:400px){
+  .traffic [role=tab]{font-size:.855rem;gap:3px;padding-inline:0}
+  .chart-pager button{font-size:.78rem;padding-inline:0}
+  .popularity .rank-grid{grid-template-columns:25px minmax(0,1fr) 86px 55px}
+  .popularity .rank-count,.popularity .share{font-size:.9rem}
+  .rank-name small{display:none}
+  html[lang=en] .traffic [role=tab],html[lang=ja] .traffic [role=tab]{font-size:.79rem}
+  html[lang=en] .traffic [role=tab] small,html[lang=ja] .traffic [role=tab] small{display:none}
+}
+@media(max-width:345px){
+  .traffic [role=tab] small{display:none}
+  .rank-grid .rank-logo{display:none}
 }

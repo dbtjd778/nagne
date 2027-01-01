@@ -3,10 +3,10 @@ import { brands } from './ranking-brands.js'
 
 export const visitSource='https://onelittleweb.com/digital-market-intelligence/popular-websites/'
 export const {period:visitPeriod, sample, koreaTotal, snapshot:visitUpdated}=snapshot
-export const globalVisits=Object.fromEntries(snapshot.world.map(([host,,visits])=>[host,visits]))
+export const globalVisits=Object.fromEntries(snapshot.world.filter(([host])=>host).map(([host,,visits])=>[host,visits]))
 function displayRows(rows) {
   return rows.map(([host,share])=>{
-    const [name,icon,ko]=brands[host]
+    const [name,icon,ko]=host ? brands[host] : []
     return [name,host,share,icon,ko]
   })
 }

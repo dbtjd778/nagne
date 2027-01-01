@@ -10,6 +10,7 @@ on:
       - scripts/refresh-rankings.mjs
       - scripts/update-domain-rankings.mjs
       - scripts/visit-report.mjs
+      - scripts/korea-traffic.mjs
       - src/data/ranking-brands.js
 
 concurrency:
@@ -46,7 +47,7 @@ jobs:
           fi
       - name: Validate changes and publish through the connected Netlify site
         run: |
-          git add -- src/data/visit-snapshot.json src/data/domain-rankings.json
+          git add -- src/data/visit-snapshot.json src/data/domain-rankings.json src/data/korean-monthly.json
           if git diff --cached --quiet; then
             echo "No ranking data changed."
             exit 0

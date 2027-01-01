@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
 import { isDeepStrictEqual } from 'node:util'
 import { visitSource } from '../src/data/visit-charts.js'
+import { koreaEstimates } from './korea-traffic.mjs'
 import { parseReport } from './visit-report.mjs'
 import { updateDomains } from './update-domain-rankings.mjs'
 
@@ -72,9 +73,23 @@ async function refreshDomains() {
   }
 }
 
+async function refreshKoreanCounts() {
+  const file='src/data/korean-monthly.json'
+  const previous=await readJSON(file)
+  const {body}=await download('https://traflens.com/rankings/country/kr',3_000_000)
+  const next=koreaEstimates(body.toString('utf8'),previous,today)
+  if (next.month===previous.month && isDeepStrictEqual(next.counts,previous.counts)) {
+    console.log('Korean estimates unchanged',next.month,Object.keys(next.counts).length)
+    return
+  }
+  await writeFile(file+'.next',JSON.stringify({snapshot:today,...next},null,2)+'\n')
+  await rename(file+'.next',file)
+  console.log('Updated Korean estimates',next.month,Object.keys(next.counts).length)
+}
+
 // Each source is validated and atomically replaced on its own. A failed source
 // should remain visible in Actions even if the other source can be published.
-for (const refresh of [refreshVisits,refreshDomains]) {
+for (const refresh of [refreshVisits,refreshDomains,refreshKoreanCounts]) {
   try { await refresh() }
   catch (error) {
     console.error(refresh.name+' failed, keeping the previous data.',error.message)

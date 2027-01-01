@@ -1,5 +1,6 @@
 import { allCategories } from '../data/sites'
 import { guides } from '../data/guides'
+import monthlyData from '../data/korean-monthly.json'
 import visitData from '../data/visit-snapshot.json'
 import rankingData from '../data/domain-rankings.json'
 import { locales } from '../i18n/routing'
@@ -9,7 +10,7 @@ export const dynamic='force-static'
 export default function sitemap(){
   const entries = [
     ['/', homeUpdatedAt],
-    ['/rankings', [rankingData.snapshot,visitData.snapshot].sort().at(-1)],
+    ['/rankings', [rankingData.snapshot,visitData.snapshot,monthlyData.snapshot].sort().at(-1)],
     ['/guides', guides.map(guideUpdatedAt).sort().at(-1)],
     ['/about', aboutUpdatedAt],
     ['/privacy', privacyUpdatedAt],
