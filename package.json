@@ -8,9 +8,11 @@
     "build": "next build && node scripts/postbuild.mjs",
     "preview": "node scripts/preview.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check-links": "python3 scripts/audit-links.py"
+    "check-links": "python3 scripts/audit-links.py",
+    "rankings:update": "node scripts/refresh-rankings.mjs"
   },
   "dependencies": {
+    "@radix-ui/react-tabs": "1.2.8",
     "d3-geo": "3.1.1",
     "next": "16.4.2",
     "react": "19.3.1",
@@ -19,5 +21,8 @@
   },
   "engines": {
     "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "cheerio": "1.1.2"
   }
 }

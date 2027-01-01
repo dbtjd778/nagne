@@ -1,0 +1,253 @@
+/* The masthead shares the night sky of the atlas. Keep the data surface neutral. */
+body:has(.rank-page){
+  --ink:#111a2c; --green:#305cf1; --line:#e7eaf0; --paper:#fff;
+  --rank-muted:#627087; --rank-width:1136px;
+}
+body:has(.rank-page) .reading-progress{background:#719cff}
+body:has(.rank-page) :is(a,button,summary,select,input):focus-visible{outline-color:#629bff}
+body:has(.rank-page) .header{
+  color:white;background:#080e1e;border-color:#ffffff17;backdrop-filter:none
+}
+body:has(.rank-page) .header-inner,.rank-frame{
+  width:min(var(--rank-width),calc(100% - 100px));margin-inline:auto;padding-inline:0
+}
+body:has(.rank-page) .header .wordmark{letter-spacing:-.065em;font-weight:780}
+body:has(.rank-page) .header .wordmark svg,body:has(.rank-page) .brand-dot{color:#89b1ff}
+body:has(.rank-page) .header nav a{color:#bbc4d5;font-size:.9rem;font-weight:530}
+body:has(.rank-page) .header nav a:hover{color:white}
+body:has(.rank-page) .header nav a:hover:after{display:none}
+body:has(.rank-page) .header nav a.rank-nav{color:white;font-weight:700;box-shadow:inset 0 -2px #77a4ff}
+body:has(.rank-page) .header .language-switcher{border:0;padding:0;gap:4px;color:#e6ebf6}
+body:has(.rank-page) .language-switcher select{font-size:.84rem;min-height:40px}
+body:has(.rank-page) .header-contact{border:1px solid #ffffff40;border-radius:30px;color:#fff;font-size:.84rem}
+body:has(.rank-page) .footer{--green:#224d3f;--ink:#24372f;--line:#e3e7e0;--paper:#f8f9f6}
+.rank-page{font-size:1rem;line-height:1.55;letter-spacing:-.018em;padding-bottom:72px}
+.rank-hero{background:#080e1e;color:#fff;position:relative;isolation:isolate;overflow:hidden}
+.rank-hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to right,#080e1e 27%,transparent 58%,transparent 94%,#080e1e 100%),
+    url("/earth/rankings.webp") no-repeat right 12%;
+  background-size:100% 100%, 70% auto;
+  max-width:1560px;margin-inline:auto
+}
+.rank-hero .rank-frame{padding:37px 0 27px;display:grid;align-content:center;min-height:177px}
+.rank-hero h1{font-size:clamp(2.2rem,3.35vw,3rem);line-height:1.22;letter-spacing:-.048em;font-weight:730;max-width:65%;text-wrap:balance}
+.rank-meta{margin-top:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#c0cce0;font-size:.94rem;font-weight:480;letter-spacing:-.01em}
+.rank-meta span+span:before{content:'·';margin-right:12px}
+.rank-meta a{display:inline-flex;align-items:center;gap:6px;color:#fff;min-height:44px;font-weight:610;padding-right:8px}
+.rank-meta a:before{content:"";width:1px;height:13px;margin-right:10px;background:#40506b}
+.rank-meta a:hover{color:#a9c6ff}
+.traffic{font-variant-numeric:tabular-nums}
+.traffic [hidden]{display:none}
+.traffic-toolbar{display:flex;align-items:center;justify-content:space-between;min-height:88px;gap:12px}
+.traffic [data-slot=tabs-list]{display:flex;align-items:stretch;gap:26px;align-self:stretch}
+.traffic [role=tab]{display:inline-flex;align-items:center;gap:9px;font-size:1.15rem;letter-spacing:-.03em;font-weight:625;color:#697589;min-height:44px;padding:0 2px;position:relative}
+.traffic [role=tab]:hover,.traffic [role=tab][data-state=active]{color:var(--ink)}
+.traffic [role=tab] img{border-radius:3px;box-shadow:0 0 0 1px var(--line)}
+.traffic [role=tab][data-state=active]{font-weight:740}
+.traffic [role=tab][data-state=active]::after{content:"";position:absolute;bottom:12px;left:0;right:0;height:3px;border-radius:2px;background:var(--green)}
+.traffic [role=tab][data-state=active] svg{color:var(--green)}
+.rank-scope{display:inline-flex;gap:2px;background:#f0f3f8;padding:4px;border-radius:11px}
+.rank-scope button{font-size:.9rem;color:#5a6981;min-width:82px;min-height:36px;position:relative;padding:6px 15px;border-radius:8px;font-weight:560;transition:background .15s,color .15s}
+.rank-scope button:after{content:"";position:absolute;inset:-4px 0}
+.rank-scope button[aria-pressed=true]{color:#172542;background:#fff;box-shadow:0 1px 4px #1024561c;font-weight:675}
+.ranking-columns{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:40px;align-items:start}
+.rank-chart,.ranking-columns>*{min-width:0}
+.rank-grid{
+  display:grid;align-items:center;grid-template-columns:46px minmax(162px,1fr) minmax(124px,.7fr) minmax(145px,1fr) 22px;
+  column-gap:18px;padding-inline:8px 15px
+}
+.chart-labels{min-height:44px;background:#f5f7fa;border-radius:10px;color:#566379;font-size:.855rem;font-weight:570}
+.chart-labels>span:first-child,.ordinal{text-align:center}
+.visit-count-label,.visit-share-label,.rank-count{text-align:right}
+.rank-chart ol{list-style:none;margin:0;padding:0}
+.rank-chart li{border-bottom:1px solid var(--line)}
+.rank-chart li a{min-height:70px;padding-block:10px;transition:background .16s}
+.rank-chart li a:hover,.rank-chart li a:focus-visible,.domain-lookup tbody tr:hover{background:#f7faff}
+.ordinal{font-weight:640;font-size:1.07rem;color:#63718a}
+.rank-chart li:nth-child(-n+3) .ordinal{font-size:1.17rem;font-weight:750;color:#2e59ee}
+.rank-site{display:flex;gap:14px;align-items:center;min-width:0}
+.rank-logo{display:grid;place-items:center;width:38px;height:38px;border:1px solid #e9edf2;background:#fff;border-radius:12px;color:#23304b;color-scheme:light;flex-shrink:0}
+.rank-logo img{object-fit:contain}
+.rank-name{display:grid;line-height:1.4;overflow-wrap:anywhere}
+.rank-name strong{font-size:1.04rem;letter-spacing:-.021em;font-weight:670}
+.rank-name small{font-size:.81rem;color:var(--rank-muted);letter-spacing:0}
+.rank-count{font-size:1.11rem;font-weight:680;letter-spacing:-.018em;white-space:nowrap}
+.share{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 61px;gap:8px;font-size:.95rem;text-align:right;color:#445571;font-weight:530}
+.rail{display:block;height:7px;background:#edf1f8;border-radius:8px;overflow:hidden;margin-left:14px}
+.rail span{display:block;height:100%;border-radius:inherit;background:#84a3ff}
+.rank-chart li:first-child .rail span{background:#345ffe}
+.rank-chart li:nth-child(2) .rail span{background:#41b6bd}
+.rank-chart li:nth-child(3) .rail span{background:#ffb15a}
+.out-arrow{justify-self:end;color:#8592a9}
+.rank-chart a:hover .out-arrow{color:var(--green)}
+.visit-breakdown{border-radius:20px;padding:24px 25px 16px;border:1px solid #e4e9f1;position:sticky;top:100px}
+.visit-breakdown h2{font-size:1.17rem;letter-spacing:-.03em;font-weight:680}
+.distribution-ring{position:relative;width:min(188px,100%);display:grid;place-items:center;margin:22px auto;aspect-ratio:1}
+.distribution-ring svg{display:block;width:100%;height:100%}
+.distribution-ring div{position:absolute;text-align:center;display:grid;line-height:1.25;gap:3px}
+.distribution-ring div>span{font-size:.83rem;color:var(--rank-muted);font-weight:530}
+.distribution-ring strong{font-size:2rem;letter-spacing:-.05em;font-weight:710}
+.distribution-ring strong span{font-size:1.34rem;margin-left:2px}
+.distribution-body ul{padding:0;list-style:none;margin:0}
+.distribution-body li{display:flex;align-items:center;gap:10px;font-size:.92rem;font-weight:540;min-height:38px;overflow-wrap:anywhere}
+.distribution-body i{display:block;flex:none;width:10px;height:10px;border-radius:50%}
+.distribution-body b{margin-left:auto;font-weight:640;font-size:.93rem}
+.chart-foot{margin:17px 0 0;display:flex;align-items:baseline;justify-content:space-between;gap:15px;color:var(--rank-muted);font-size:.9rem}
+.chart-foot details{max-width:650px}
+.chart-foot summary{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-weight:600;color:#344563;cursor:pointer;list-style:none}
+.chart-foot summary::-webkit-details-marker{display:none}
+.chart-foot details[open] svg{transform:rotate(180deg)}
+.chart-foot p{margin:4px 0 12px;line-height:1.73}
+.chart-credit,.rank-credit{font-size:.855rem;overflow-wrap:anywhere}
+.rank-page :is(.rank-credit,.chart-credit) a,.source-link{color:#476087;text-decoration:underline;text-decoration-color:#b6c3d7;text-underline-offset:3px}
+
+.domain-section{margin-top:36px;padding-top:36px;border-top:1px solid #dbe2ed;scroll-margin-top:20px;font-variant-numeric:tabular-nums}
+.domain-section h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.04em;line-height:1.3}
+.domain-controls{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.domain-controls:first-child{margin:20px 0 32px}
+.domain-controls label{display:flex;align-items:center;min-height:46px;border:1px solid #ced6e3;background:white;border-radius:11px;color:#394961;min-width:0}
+.domain-controls label:focus-within{outline:2px solid var(--green);outline-offset:2px}
+.domain-controls label:first-child{flex:1;padding-left:16px;min-height:54px}
+.domain-controls input,.domain-controls select{padding:10px 14px;width:100%;min-height:44px;min-width:0;background:none;border:none;font-size:1rem}
+.domain-controls :is(input,select):focus-visible{outline:none}
+.domain-controls label.order{position:relative}
+.domain-controls select{appearance:none;padding-right:36px;font-size:.92rem}
+.domain-controls .order svg{pointer-events:none;position:absolute;right:12px}
+.domain-lookup h3{font-size:1.25rem;letter-spacing:-.03em;line-height:1.4}
+.index-intro{margin:6px 0 20px;color:#506079;font-size:.925rem}
+.domain-lookup table{border-spacing:0;table-layout:fixed;width:100%;margin-bottom:8px}
+.domain-lookup th,.domain-lookup td{text-align:right;padding:12px 18px;font-weight:530;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.domain-lookup th:first-child{text-align:left;width:54%}
+.domain-lookup tbody th{padding-block:0}
+.domain-lookup th a{display:inline-block;padding-block:12px;font-weight:625}
+.domain-lookup th a:hover{text-decoration:underline;text-underline-offset:3px;color:var(--green)}
+.domain-lookup thead th{font-size:.9rem;color:#52617a;background:#f5f7fa;border:0}
+.domain-lookup thead th:first-child{border-radius:10px 0 0 10px}
+.domain-lookup thead th:last-child{border-radius:0 10px 10px 0}
+.lookup-footer{display:flex;align-items:center;gap:14px;justify-content:center;min-height:76px;color:var(--rank-muted)}
+.lookup-footer button{display:flex;align-items:center;gap:10px;font-weight:630;background:#eff4ff;padding:11px 20px;border-radius:12px;color:#2a52cd}
+.domain-lookup small,.lookup-credits{display:block;color:var(--rank-muted);font-size:.88rem;line-height:1.7}
+.lookup-credits{margin-top:10px}
+.visit-matches{margin-bottom:32px}
+.visit-matches h3{margin-bottom:14px}
+.visit-matches thead th{color:#2449b6;background:#eff4ff}
+.visit-matches th:first-child{width:32%}
+.visit-matches small{display:inline-block;margin-left:6px;font-weight:500}
+.match-share:before{content:" · "}
+.traffic [data-state=active][role=tabpanel] .distribution-body,.traffic [data-state=active][role=tabpanel] .rank-chart ol{animation:show-chart .24s ease-out}
+@keyframes show-chart{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(max-width:1130px){
+  .ranking-columns{grid-template-columns:minmax(0,1fr) 266px;gap:28px}
+  .rank-grid{column-gap:12px;grid-template-columns:40px minmax(160px,1fr) minmax(110px,.7fr) minmax(118px,.95fr) 18px}
+  .visit-breakdown{padding:20px}
+  body:has(.rank-page) .header-inner,.rank-frame{width:calc(100% - 62px)}
+  .rank-hero::before{background-size:100% 100%,auto 100%}
+}
+@media(max-width:915px){
+  .ranking-columns{grid-template-columns:1fr;gap:26px}
+  .visit-breakdown{position:static;padding:22px 28px}
+  .distribution-body{display:grid;align-items:center;grid-template-columns:1fr 1.25fr;gap:42px}
+  .distribution-ring{margin:0 auto;width:154px}
+  .chart-foot{flex-wrap:wrap;gap:2px}
+  .rank-hero::before{background-position:center,right -100px center}
+  .rank-hero .rank-frame{min-height:158px;padding:28px 0 18px}
+}
+@media(max-width:760px){
+  body:has(.rank-page) .header-inner,.rank-frame{width:calc(100% - 40px)}
+  body:has(.rank-page) .header .header-inner nav a{font-size:.87rem}
+  body:has(.rank-page) .header-inner{padding-bottom:0;min-height:96px}
+  body:has(.rank-page) .header-inner nav{align-self:end}
+  .rank-hero .rank-frame{padding-block:23px 15px;min-height:136px}
+  .rank-hero::before{background:linear-gradient(90deg,#080e1e 15%,#080e1e9e 50%,transparent 85%),url("/earth/rankings.webp") no-repeat right -82px top;background-size:100% 100%,auto 100%}
+  .rank-hero h1{font-size:1.95rem;max-width:90%}
+  .rank-meta{margin-top:5px;font-size:.85rem;gap:7px}
+  .rank-meta span+span::before{margin-right:7px}
+  .rank-meta a:before{margin-right:5px}
+  .traffic-toolbar{min-height:78px}
+  .traffic [data-slot=tabs-list]{gap:16px}
+  .traffic [role=tab]{font-size:1rem;gap:7px}
+  .rank-scope button{min-width:0;font-size:.82rem;padding:5px 11px}
+  .domain-section{padding-top:30px;margin-top:30px}
+  .domain-lookup td,.domain-lookup th{padding-inline:7px}
+  .visit-matches small{display:block;margin:3px 0 0}
+  .match-share{display:block}
+  .match-share:before{content:none}
+}
+@media(max-width:610px){
+  .rank-grid{grid-template-columns:30px minmax(0,1fr) 112px 59px;column-gap:8px;padding-inline:4px 7px}
+  .rail,.out-arrow{display:none}
+  .share{display:block}
+  .rank-chart li a{min-height:65px}
+  .rank-site{gap:9px}
+  .rank-logo{width:32px;height:32px;border-radius:10px}
+  .rank-logo img{width:24px;height:24px}
+  .rank-name strong,.rank-count{font-size:.98rem}
+  .rank-name small{font-size:.76rem}
+  .chart-labels{font-size:.8rem}
+  .visit-breakdown{padding:17px 16px}
+  .visit-breakdown h2{font-size:1.05rem}
+  .distribution-body{gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);margin-top:14px}
+  .distribution-ring{width:min(140px,100%)}
+  .distribution-ring div>span{font-size:.72rem}
+  .distribution-ring strong{font-size:1.4rem}
+  .distribution-ring strong span{font-size:1rem}
+  .distribution-body li,.distribution-body b{font-size:.84rem;gap:6px;min-height:32px}
+  .distribution-body i{width:8px;height:8px}
+  .domain-lookup th:first-child{width:43%}
+  .domain-lookup td,.domain-lookup th,.domain-lookup thead th{padding-inline:4px;font-size:.88rem}
+  .visit-matches th:first-child{width:31%}
+  .domain-lookup h3{font-size:1.05rem}
+  .domain-lookup small{font-size:.825rem}
+}
+@media(max-width:480px){
+  body:has(.rank-page) .header-inner,.rank-frame{width:calc(100% - 32px)}
+  body:has(.rank-page) .header .header-inner nav a{font-size:.825rem}
+  .rank-hero::before{background-position:center,left 50px top 0;background-size:100% 100%,auto 112%;filter:brightness(.78)}
+  .rank-hero .rank-frame{min-height:126px}
+  .rank-hero h1{font-size:1.75rem;max-width:97%}
+  .rank-meta{font-size:.8rem;gap:7px;color:#dce6ff}
+  .rank-grid{grid-template-columns:26px minmax(0,1fr) 91px 51px;gap:6px;padding-inline:0 3px}
+  .share{font-size:.85rem}
+  .rank-site{gap:6px}
+  .rank-name strong{font-size:.935rem}
+  .rank-name small{font-size:.735rem}
+  .rank-count{font-size:.925rem}
+  .chart-labels{font-size:.75rem;min-height:38px}
+  .rank-scope button{font-size:.8rem;padding-inline:9px}
+  .traffic [role=tab]{font-size:.95rem;gap:5px}
+  .traffic [data-slot=tabs-list]{gap:12px}
+  .traffic [role=tab] img{width:21px;height:14px}
+  .traffic [role=tab] svg{width:18px}
+  .ordinal,.rank-chart li:nth-child(-n+3) .ordinal{font-size:1rem}
+  html[lang=en] .traffic-toolbar{flex-direction:column;align-items:stretch;gap:8px;margin:8px 0 12px}
+  html[lang=en] .traffic [role=tab][data-state=active]::after{bottom:0}
+  html[lang=en] .rank-scope button{flex:1}
+  html[lang=en] .rank-grid{grid-template-columns:32px minmax(0,1fr) 78px 61px}
+}
+@media(max-width:370px){
+  .traffic-toolbar{gap:4px}
+  .traffic [role=tab]{gap:4px;font-size:.88rem}
+  .traffic [data-slot=tabs-list]{gap:6px}
+  .rank-scope button{padding-inline:6px;font-size:.78rem}
+  .rank-grid{grid-template-columns:24px minmax(0,1fr) 84px 48px;gap:4px}
+  .rank-name small{display:none}
+  .rank-name strong,.rank-count{font-size:.88rem}
+  .rank-logo{width:27px;height:27px}
+  .rank-logo img{width:21px;height:21px}
+  .visit-breakdown{padding:15px 10px}
+  .distribution-body{gap:10px}
+  .distribution-ring strong{font-size:1.14rem}
+  .distribution-ring div>span{font-size:.64rem}
+  .rank-meta{font-size:.775rem;gap:6px}
+  html[lang=en] .rank-meta span+span{display:none}
+  html[lang=zh-Hans] .rank-meta{font-size:.74rem;gap:3px}
+  html[lang=ja] .rank-hero h1{font-size:1.4rem}
+  .domain-lookup th:first-child{width:39%}
+  .visit-matches th:first-child{width:30%}
+  html[lang=ja] .traffic [role=tab] img,html[lang=ja] .traffic [role=tab] svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .traffic [data-state=active][role=tabpanel] .distribution-body,.traffic [data-state=active][role=tabpanel] .rank-chart ol{animation:none}
+  .rank-scope button,.rank-chart li a{transition:none}
+}

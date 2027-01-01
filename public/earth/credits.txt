@@ -4,6 +4,7 @@ Licensed under Creative Commons Attribution 4.0 International:
 https://creativecommons.org/licenses/by/4.0/
 Changes: resized and converted to WebP for interactive display.
 Mobile day texture and grayscale cloud texture: resized and recompressed for lower transfer and GPU memory use.
+Rankings masthead: day, night and cloud textures reprojected with an atmospheric rim and city lights in scripts/prepare-ranking-globe.mjs.
 
 Country boundaries: Natural Earth, 1:110m Admin 0 Countries
 Public domain: https://www.naturalearthdata.com/about/terms-of-use/

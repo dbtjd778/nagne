@@ -8,9 +8,9 @@ import {groupCountries,searchCountries} from '../src/lib/world.js'
 import {allSites} from '../src/data/sites.js'
 const read=path=>readFileSync(`out/${path}`,'utf8')
 
-test('all 148 language pages have reciprocal search alternates and valid structured data assets',()=>{
+test('all 152 language pages have reciprocal search alternates and valid structured data assets',()=>{
  const entries=[...read('sitemap.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([,xml])=>({url:xml.match(/<loc>(.*?)<\/loc>/)[1],date:xml.match(/<lastmod>(.*?)<\/lastmod>/)[1]}))
- assert.equal(entries.length,148)
+ assert.equal(entries.length,152)
  const known=new Set(entries.map(e=>e.url))
  for(const {url,date} of entries){
   const path=new URL(url).pathname
